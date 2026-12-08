@@ -90,8 +90,8 @@ export const DEFAULT_CONFIG = {
   // Jarak sensor HC-SR04 ke permukaan air: makin BESAR = air makin sedikit.
   waterWarnCm:      16.0, // jarak >= ini -> peringatan "air menipis" (ke HP/web)
   waterWarnClearCm: 15.0, // jarak <= ini -> peringatan dicabut (= batas toleransi)
-  waterEmptyCm:     18.5, // jarak >= ini -> tandon dianggap habis, pompa diblokir
-  waterOkCm:        18.0  // jarak <= ini -> pompa boleh menyala lagi setelah habis
+  waterEmptyCm:     18.2, // jarak >= ini -> tandon dianggap habis, pompa diblokir
+  waterOkCm:        17.7  // jarak <= ini -> pompa boleh menyala lagi setelah habis
 };
 
 // Objek "hidup": isinya diperbarui di tempat, jadi cukup baca CONFIG.xxx
@@ -225,7 +225,7 @@ export function catBadgeHtml(cat) {
 // Klasifikasi status air, 3 tingkat:
 //   normal  (Cukup)   : jarak <= waterWarnClearCm (15 cm)
 //   warning (Menipis) : jarak >= waterWarnCm (16 cm)  -> peringatan, pompa MASIH boleh jalan
-//   danger  (Habis)   : jarak >= waterEmptyCm (18,5 cm) -> pompa diblokir
+//   danger  (Habis)   : jarak >= waterEmptyCm (18,2 cm) -> pompa diblokir
 // Flag /sensor/waterEmpty dan /sensor/waterLow dihitung di firmware (pakai
 // hysteresis + fail-safe sensor gagal), jadi itu sumber kebenarannya. Kalau
 // flag waterLow tidak ada (firmware lama), dipakai jarak mentahnya sebagai cadangan.

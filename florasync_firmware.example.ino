@@ -204,20 +204,20 @@ float lastValidHum  = 0;
 // Sensor HC-SR04 dipasang di ATAS tandon menghadap ke bawah dan mengukur
 // jarak ke PERMUKAAN AIR (bukan tinggi air dari dasar), jadi jarak makin
 // JAUH = air makin SEDIKIT.
-// WATER_LEVEL_EMPTY_CM = jarak sensor ke dasar tandon saat kosong = 18,5 cm.
+// WATER_LEVEL_EMPTY_CM = jarak sensor ke dasar tandon saat kosong = 18,2 cm.
 // WATER_LEVEL_OK_CM = jarak sensor ke air saat tinggi air minimum yang
-// diizinkan (0,5 cm dari dasar) -> 18,5 - 0,5 = 18,0 cm.
+// diizinkan (0,5 cm dari dasar) -> 18,2 - 0,5 = 17,7 cm.
 // Kalau batas amannya mau diganti nanti: WATER_LEVEL_OK_CM =
 // WATER_LEVEL_EMPTY_CM dikurangi tinggi air minimum yang diinginkan (cm).
 //
-// !! PERINGATAN: zona hysteresis di sini cuma 0,5 cm (18,0 - 18,5), jauh
+// !! PERINGATAN: zona hysteresis di sini cuma 0,5 cm (17,7 - 18,2), jauh
 // lebih sempit dari sebelumnya (dulu 6 cm). HC-SR04 punya margin error
 // alami sekitar ±0,3 cm (bisa lebih di tandon kecil karena pantulan
 // berulang di dinding) - jadi ada risiko status waterEmpty "kedap-kedip"
 // ON/OFF cuma karena noise pembacaan, bukan airnya beneran berubah. Kalau
-// itu kejadian, lebarkan lagi WATER_LEVEL_OK_CM (mis. jadi 17.5 = 1 cm).
-const float WATER_LEVEL_EMPTY_CM = 18.5;
-const float WATER_LEVEL_OK_CM    = 18.0;
+// itu kejadian, lebarkan lagi WATER_LEVEL_OK_CM (mis. jadi 17.2 = 1 cm).
+const float WATER_LEVEL_EMPTY_CM = 18.2;
+const float WATER_LEVEL_OK_CM    = 17.7;
 
 // [BARU] ---- Peringatan dini "air menipis" (BELUM habis, pompa MASIH boleh jalan) ----
 // Batas toleransi tandon = jarak 15 cm. Begitu jarak sensor ke air mencapai
@@ -225,7 +225,7 @@ const float WATER_LEVEL_OK_CM    = 18.0;
 // peringatan kuning dan (kalau diaktifkan) HP dikirimi notifikasi. Flag baru
 // padam lagi saat jarak <= WATER_LEVEL_WARN_CLEAR_CM (15 cm), jadi tidak
 // kedap-kedip karena noise HC-SR04 (±0,3 cm). Urutan batas (jarak):
-//   15 (aman) < 16 (peringatan) < 18,0 (pompa boleh lagi) < 18,5 (habis, pompa diblokir)
+//   15 (aman) < 16 (peringatan) < 17,7 (pompa boleh lagi) < 18,2 (habis, pompa diblokir)
 const float WATER_LEVEL_WARN_CM       = 16.0;
 const float WATER_LEVEL_WARN_CLEAR_CM = 15.0;
 const int   MAX_ULTRASONIC_FAULT_TRUST = 3; 

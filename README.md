@@ -97,10 +97,10 @@ Angka berikut diambil dari `florasync_firmware.ino` dan ditampilkan di Monitorin
 | Kelembaban udara > 82% | Kipas menyala (mati lagi saat < 80%) |
 | Jarak sensor ke air ≥ 16,0 cm | **Peringatan "air menipis"** di web (dan notifikasi HP jika diaktifkan) |
 | Jarak sensor ke air ≤ 15,0 cm | Peringatan menipis dicabut (hysteresis 1 cm agar tidak berkedip) |
-| Jarak sensor ke air ≥ 18,5 cm (tandon kosong) | Pompa diblokir + peringatan "air habis" |
-| Jarak sensor ke air ≤ 18,0 cm | Air dianggap tersedia lagi, pompa boleh menyala |
+| Jarak sensor ke air ≥ 18,2 cm (tandon kosong) | Pompa diblokir + peringatan "air habis" |
+| Jarak sensor ke air ≤ 17,7 cm | Air dianggap tersedia lagi, pompa boleh menyala |
 
-> **Cara membaca HC-SR04:** sensor dipasang di atas dan mengukur jarak ke **permukaan air**. Makin besar angkanya, makin sedikit airnya. 18,5 cm = jarak sensor ke dasar tandon (kosong).
+> **Cara membaca HC-SR04:** sensor dipasang di atas dan mengukur jarak ke **permukaan air**. Makin besar angkanya, makin sedikit airnya. 18,2 cm = jarak sensor ke dasar tandon (kosong).
 
 ---
 
@@ -117,7 +117,7 @@ Peringatan di web hanya terlihat saat halamannya dibuka. Supaya HP berbunyi wala
 ```
 4. Upload ulang firmware. Jika kedua baris tidak diisi, fitur ini otomatis nonaktif dan firmware berjalan seperti biasa.
 
-Pesan yang dikirim: ⚠️ air menipis (≥ 16 cm), 🚨 air habis (≥ 18,5 cm), dan ✅ air terisi lagi. Pesan tidak dikirim berulang-ulang (jeda minimal 1 menit, pengingat ulang tiap 3 jam selama masih menipis/habis).
+Pesan yang dikirim: ⚠️ air menipis (≥ 16 cm), 🚨 air habis (≥ 18,2 cm), dan ✅ air terisi lagi. Pesan tidak dikirim berulang-ulang (jeda minimal 1 menit, pengingat ulang tiap 3 jam selama masih menipis/habis).
 
 ---
 
