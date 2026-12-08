@@ -1,9 +1,8 @@
-
 // firebase-config.js
 // Konfigurasi Firebase FloraSync Lite
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyAP51Gx8vTWP0pcTydxk1kBtabvDbPvmF1e",
+  apiKey: "AIzaSyAP5lGx8vTPw0pcTyxdx1kBtavbDpVmflE",
   authDomain: "florasync-lite.firebaseapp.com",
   databaseURL: "https://florasync-lite-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "florasync-lite",
